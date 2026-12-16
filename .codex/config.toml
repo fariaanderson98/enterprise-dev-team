@@ -1,0 +1,4 @@
+# Enterprise Dev Team — execução sequencial
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 1

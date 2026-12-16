@@ -42,15 +42,15 @@
 | Dados | senior-data, senior-backend | senior-security, principal-reviewer |
 | Infra | platform-infra, sre-reliability | senior-security, principal-reviewer |
 
-Ajustar ao risco e dependências; não iniciar todos juntos. Especialistas são perfis de agentes, não certificações. Revisão independente não garante ausência de falhas.
+Ajustar ao risco e dependências. A execução é estritamente sequencial: um subagente por vez, conforme .codex/config.toml. O principal deve aguardar e encerrar cada thread antes de iniciar a próxima; os especialistas listados em cada linha representam uma fila, não execução paralela. Especialistas são perfis de agentes, não certificações. Revisão independente não garante ausência de falhas.
 
 ## Uso
 Abra o projeto na raiz em cliente Codex com custom agents. Atualize o checkout e inicie uma nova sessão se a configuração não aparecer. AGENTS.md é o manual central, .codex/agents define agentes, .agents/skills contém skills detectáveis no projeto. O modelo do parent é herdado, evitando fixar modelo indisponível. Os níveis de reasoning dependem do suporte do modelo. Permissões são herdadas.
 
 Exemplos:
-- "Acione engineering-lead para planejar e delegue arquitetura, UX e segurança. Aguarde resultados antes de implementar."
+- "Acione engineering-lead para planejar; encerre sua thread. Depois acione arquitetura, UX e segurança, um por vez, aguardando e encerrando cada thread antes do próximo."
 - "Use $database-migration para uma mudança de schema compatível e testada; não execute em produção."
-- "Revise o diff com principal-reviewer e senior-security e reporte findings por linha."
+- "Revise o diff com principal-reviewer; aguarde e encerre. Depois acione senior-security e reporte findings por linha."
 - "Use $frontend-accessibility e ux-specialist para melhorar o fluxo desktop/mobile sem alterar a API."
 
 Referências: https://developers.openai.com/codex/subagents, https://developers.openai.com/codex/skills, https://developers.openai.com/codex/guides/agents-md
